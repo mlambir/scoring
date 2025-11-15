@@ -1,0 +1,7 @@
+# PostgreSQL
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=scoring
+POSTGRES_USER=zAiPJCGNyHkkWhebFEXzbmsEcAgIOIpD
+POSTGRES_PASSWORD=ENJYpJKnIPGSLZUsDXLYcBrwKeaO9ADROaZHkJa41BUnNTM51yivmxAPCPCooe8r
