@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% load humanize %}
+
+{% block content %}
+  <div class="d-flex w-100 justify-content-between">
+    <h1>{{ object.name }}</h1>
+    <small>{{ object.date | date }}</small>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Name</th>
+        <th scope="col">Nation</th>
+        <th scope="col">Total Score</th>
+        <th scope="col">Air Score</th>
+        <th scope="col">Turns Score</th>
+        <th scope="col">Time Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for score in scores %}
+        <tr>
+          <th scope="row">{{ score.position | ordinal }}</th>
+          <td>{{ score.participant.last_name }}, {{ score.participant.first_name }}</td>
+          <td>{{ score.participant.nation }}</td>
+          <td>{{ score.total_score | floatformat:2 }}</td>
+          <td>{{ score.air_score | floatformat:2 }}</td>
+          <td>{{ score.turns_score | floatformat:2 }}</td>
+          <td>{{ score.time_score | floatformat:2 }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock content %}

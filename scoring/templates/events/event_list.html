@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Events</h1>
+  <div class="list-group">
+    {% for event in object_list %}
+      <a href="{% url "events:event_detail" event.pk %}"
+         class="list-group-item list-group-item-action"
+         aria-current="true">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{ event.name }}</h5>
+          <small>{{ event.date | date }}</small>
+        </div>
+      </a>
+    {% empty %}
+      <div>No events yet.</div>
+    {% endfor %}
+  </div>
+{% endblock content %}

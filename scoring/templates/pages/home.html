@@ -1,1 +1,14 @@
 {% extends "base.html" %}
+
+{% block content %}
+  <div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-5 fw-bold">freestyle moguls competition scoring system</h1>
+    <div class="col-lg-6 mx-auto">
+      <p class="lead mb-4">Welcome to the freestyle moguls competition scoring system.</p>
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        <a class="btn btn-primary btn-lg px-4 gap-3"
+           href="{% url "events:event_list" %}">Events</a>
+      </div>
+    </div>
+  </div>
+{% endblock content %}
