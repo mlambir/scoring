@@ -2,53 +2,37 @@
 
 Scoring demo
 
-[![Built with Cookiecutter Django](https://img.shields.io/badge/built%20with-Cookiecutter%20Django-ff69b4.svg?logo=cookiecutter)](https://github.com/cookiecutter/cookiecutter-django/)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+# Running Locally
 
-License: GPLv3
+Simplest way to run the project is using docker.
 
-## Settings
+## Build the Image
 
-Moved to [settings](https://cookiecutter-django.readthedocs.io/en/latest/1-getting-started/settings.html).
+(you need to run "build" twice so the lockfile is included)
 
-## Basic Commands
+    docker compose -f docker-compose.local.yml build
+    docker compose -f docker-compose.local.yml run --rm django uv lock
+    docker compose -f docker-compose.local.yml build
 
-### Setting Up Your Users
 
-- To create a **normal user account**, just go to Sign Up and fill out the form. Once you submit it, you'll see a "Verify Your E-mail Address" page. Go to your console to see a simulated email verification message. Copy the link into your browser. Now the user's email should be verified and ready to go.
+## Create a Superuser
 
-- To create a **superuser account**, use this command:
+    docker compose -f docker-compose.local.yml run --rm django python manage.py createsuperuser
+follow the instructions to create a superuser account
 
-      uv run python manage.py createsuperuser
+## Create some sample Events, Participants and Scores
 
-For convenience, you can keep your normal user logged in on Chrome and your superuser logged in on Firefox (or similar), so that you can see how the site behaves for both kinds of users.
+    docker compose -f docker-compose.local.yml run --rm django python manage.py create_events
 
-### Type checks
+## Start the local server
 
-Running type checks with mypy:
+    docker compose -f docker-compose.local.yml up
 
-    uv run mypy scoring
+Now you an access the local instance in http://127.0.0.1:8000
 
-### Test coverage
+You can log in to the admin panel at http://127.0.0.1:8000/admin
 
-To run the tests, check your test coverage, and generate an HTML coverage report:
 
-    uv run coverage run -m pytest
-    uv run coverage html
-    uv run open htmlcov/index.html
+## Running tests with pytest
 
-#### Running tests with pytest
-
-    uv run pytest
-
-### Live reloading and Sass CSS compilation
-
-Moved to [Live reloading and SASS compilation](https://cookiecutter-django.readthedocs.io/en/latest/2-local-development/developing-locally.html#using-webpack-or-gulp).
-
-## Deployment
-
-The following details how to deploy this application.
-
-### Docker
-
-See detailed [cookiecutter-django Docker documentation](https://cookiecutter-django.readthedocs.io/en/latest/3-deployment/deployment-with-docker.html).
+    docker compose -f docker-compose.local.yml run --rm django pytest

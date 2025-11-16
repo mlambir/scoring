@@ -8,6 +8,7 @@ from .models import Score
 @admin.register(Score)
 class ScoreAdmin(admin.ModelAdmin):
     list_display = [
+        "event",
         "participant",
         "total_score",
         "air_score",
